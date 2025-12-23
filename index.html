@@ -1,0 +1,214 @@
+        <!DOCTYPE html>
+
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>FINLIT GAME</title>
+            <link rel="stylesheet" href="style.css">
+            <link rel="shortcut icon" href="images/logo.png" type="images/png">
+            <script src="scripts/word-list.js" defer></script>
+            <script src="scripts/script.js" defer></script>
+        </head>
+
+        <body>
+            <div id="particles-js"></div>
+        <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+        <script>
+          particlesJS("particles-js", {
+            particles: {    
+              number: { value: 100, density: { enable: true, value_area: 800 } },
+              color: { value: "#ffffff" },
+              shape: { type: "circle" },
+              opacity: { value: 0.5, random: false },
+              size: { value: 3, random: true },
+              line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4, width: 1 },
+              move: { enable: true, speed: 2, direction: "none", out_mode: "out" }
+            }
+          });
+        </script>
+
+         <div id="howToPlayScreen" class="how-to-play-container" style="display: none;"> <!-- Hide game box initially -->
+           <h2>Mechanics</h2>
+        <p>
+         The <strong>FinLit Quest Game</strong> is created to refresh memories of the recent Product Training Session while having fun experiences by playing the game. 
+        </p>
+        <p>
+          Advisors are welcome to take part in the game <strong>"FINLIT Quest: Rise to the Challenge!"</strong> 
+        </p>
+        <p>
+          The team must form four (4) groups, each consisting of 3 advisors. The game will start when the team's representative draws to decide their order.
+        </p>
+        <p>
+          Participants can also use HINTS.
+
+
+        </p>
+        <p>
+          The game includes three categories: <strong>Easy</strong>, <strong>Average</strong>, and <strong>Hard</strong> questions.
+        </p>
+        <ul>
+          <li><strong>Easy Category:</strong> 5 questions, 60 seconds to guess letters and reveal the answer for each question.</li>
+          <li><strong>Average Category:</strong> 5 questions, 1 minute and 20 seconds to guess letters and reveal the answer for each question.</li>
+          <li><strong>Hard Category:</strong> 5 questions, 1 minute and 40 seconds to guess letters and reveal the answer for each question.</li>
+        </ul>
+        <p>
+          For each incorrect letter chosen, a man will either step down or stay in his position, serving as a visual indicator that the guess was wrong.
+
+        </p>
+<p><strong>NOTE:</strong> Each question will allow only 6 guesses to gradually build the word.</p>
+          <center><button id="backToMenuButton">Back to Menu</button></center>
+        </div>
+         
+            <div class="game-modal">
+                <div class="content">
+                    <img src="#" alt="gif">
+                    <h4>Game Over!</h4>
+                    <p>The correct word was: <b>rainbow</b></p>
+<center><button class="play-again">Next Question</button></center>
+                     <div class="score-submit-section" style="display: none;">
+
+                        <br>
+      <input type="text" id="playerNameInput" placeholder="Enter your name">
+      <br>
+      <br>
+      <button id="submitScoreBtn">Submit Score</button>
+     
+    </div>
+                    
+                    
+                </div>
+            </div>
+            
+            <div class="container">
+
+                <div class="hangman-box">
+      <div class="level-display" style="display:none;">
+                        <p>Financial Level <b id="levelText">Level 1: Broke Beginner</b></p>
+                </div>
+                    <img src="#" draggable="false" alt="hangman-img">
+                    <h1 id="gameTitle">FINLIT Quest: Rise to the Challenge!</h1>
+                </div>
+
+                <div class="start-container">
+                <div class="difficulty">
+                    <label for="difficultySelect">Menu</label>
+
+                    
+                </div>
+                <br>
+                <button id="startButton">Start Game</button> <!-- Start button -->
+                <br>
+                <button id="viewLeaderboardBtn">Leaderboard</button>
+                <br>
+                <button id="howToPlayBtn">How to Play</button>
+                <br>
+                <button id="settingsButton">Settings</button>
+                <br>
+                <button id="exitButton">Exit Game</button>
+            </div>
+           <br>
+           <br>
+           <br>
+           <button id="toggleMusicBtn">🔇</button>
+
+              <!-- Leaderboard Modal -->
+<div id="leaderboardModal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <h4>🏆 Leaderboard</h4>
+    <br>
+    <table id="leaderboardTable">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Score</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardList"></tbody>
+    </table>
+    <br>
+    <button id="clearLeaderboardBtn">Clear History</button>
+    <button id="closeLeaderboardBtn">Close</button>
+  </div>
+</div>
+            <!-- Settings Modal -->
+            <div id="settingsModal" class="settings-container" style="display: none;">
+                <h2>Settings</h2>
+
+                <!-- Sound Settings -->
+                <div class="settings-option">
+                    <label for="soundToggle">Enable Sound Effects</label>
+                    <input type="checkbox" id="soundToggle" checked>
+                </div>
+                <div class="settings-option">
+                    <label for="musicToggle">Enable Background Music</label>
+                    <input type="checkbox" id="musicToggle" checked>
+                </div>
+
+                <!-- Theme Toggle -->
+                <div class="settings-option">
+                    <label for="themeToggle">Dark Mode</label>
+                    <input type="checkbox" id="themeToggle">
+                </div>
+
+                <!-- Language Selector -->
+                <div class="settings-option">
+                    <label for="languageSelect">Select Language</label>
+                    <select id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="fil">Filipino</option>
+                        <!-- Add more languages as needed -->
+                    </select>
+                </div>
+
+                <!-- Close Settings -->
+                <div class="settings-option">
+                    <button id="closeSettingsButton">Close Settings</button>
+                </div>
+            </div>
+          
+
+          <br><div class="game-box" style="display: none;"> <!-- Hide game box initially -->
+            <br>
+            <div class="game-header">
+
+                <div id="questionNumber"><b>Freedom Challenge</b> 1/5</div>
+                <div class="score-container">
+        <h4>Your Score: <span id="scoreDisplay">0</span></h4>
+    </div>
+              <div  class="timer-text"> <h4>Time Left: <b id="timeLeft">0</b></h4>
+              </div>
+            </div>
+            <br>
+            <br>
+            
+            <ul class="word-display"></ul>
+            <h4 class="hint-text"><b></b></h4>
+          
+
+            <h4 class="guesses-text">Incorrect Guesses: <b></b></h4>
+            <div class="keyboard"></div>
+
+   <br>
+                <center>
+                
+                <h4 id="keywordText">Magic Word: <b id="keyword-clue">?</b></h4>
+                
+
+               <button id="hintButton">Letter Bomb Hint</button>&nbsp;&nbsp;&nbsp;
+               <button id="keywordHintButton">Magic Word Hint</button>
+          
+               <button id="backToMenu">Back</button>
+                </center> <!-- Hint button -->
+                    
+                    
+                
+            </div>
+        </div>
+        <audio id="startSound" src="sounds/background.mp3"preload="auto"></audio>
+         <audio id="correctSound" src="sounds/correct.mp3"></audio>
+         <audio id="incorrectSound" src="sounds/incorrect.mp3"></audio>
+        </body>
+        </html>

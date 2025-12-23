@@ -1,0 +1,1329 @@
+/* Importing Google font - Open Sans */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap");
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+}
+body {
+    display: flex;
+    padding: 0 10px;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #000428; /* Dark blue gradient */
+    background: -webkit-linear-gradient(to right, #004e92, #000428);
+    background: linear-gradient(to right, #004e92, #000428);
+    z-index: -1;
+    
+}
+/* 🎮 Simple Animated Game Container */
+.container {
+    position: relative;
+    display: flex;
+    width: 1200px;
+    max-height: 680px;
+    gap: 70px;
+    padding: 60px 40px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    align-items: flex-end;
+    justify-content: space-between;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 1s ease-out, floating 3s infinite ease-in-out;
+    margin-bottom: 40px; /* Add margin to create space between containers */
+}
+/* Container for score */
+.score-container {
+    position: fixed;  /* Fix it on the screen */
+    top: 20px;        /* Position from top of the page */
+    left: 58%;        /* Position it in the center */
+    transform: translateX(-72%); /* Center it horizontally */
+    padding: 10px 10px;  /* Add padding around the score */
+    font-size: 18px;     /* Adjust font size */
+    color: #000000;         /* White text color */
+    
+    z-index: 1000;  /* Make sure it's on top of other elements */
+}
+
+/* Add a highlight effect to score */
+.score-container h4 {
+    margin: 0;
+    font-weight: bold;
+    text-align: center;  /* Center text */
+}
+
+#scoreDisplay {
+    color: red; /* Highlight score in yellow color */
+    font-size: 24px; /* Make the score larger for emphasis */
+    font-weight: bold;
+}
+
+    .how-to-play-container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: 90%;
+        max-width: 1100px;
+        height: 600px;
+        gap: 12px; /* reduced spacing between elements */
+        padding: 25px 30px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 10px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        animation: fadeIn 1s ease-out, floating 3s infinite ease-in-out;
+        font-size: 14px; /* Base font size for body text */
+        line-height: 1.4;
+        z-index: 1; /* Ensure it stays above the image container */
+    }
+    .how-to-play-container h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.how-to-play-container p {
+    font-size: 11.5px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.how-to-play-container ul {
+    font-size: 11.5px;
+    padding-left: 20px;
+}
+
+.how-to-play-container li {
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+    .how-to-play-container .logo,
+    .how-to-play-container .game-title {
+        display: none; /* Hide the logo and title if they exist */
+    }
+
+    /* Optional: For centering the content on the screen (if needed) */
+    .how-to-play-container-center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+/* ✨ Soft Glow Effect */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* 🎭 Subtle Floating Motion */
+@keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(8px); }
+    100% { transform: translateY(0px); }
+}
+
+
+.hangman-box img {
+    user-select: none;
+    max-width: 270px;
+      margin-left: 115px;
+         margin-top: 40px;
+         margin-bottom: 60px;
+}
+.hangman-box h1 {
+    font-size: 1.45rem;
+    text-align: center;
+    margin-top: 20px;
+    text-transform: uppercase;
+   
+}
+.game-box .word-display {
+    gap: 10px;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+}
+.word-display .letter {
+    width: 28px;
+    font-size: 2rem;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #000;
+}
+.word-display .letter.guessed {
+    margin: -40px 0 35px;
+    border-color: transparent;
+}
+.game-box h4 {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+.game-box h4 b {
+    font-weight: 600;
+}
+.game-box .guesses-text b {
+    color: #ff0000;
+    font-weight: bold;
+}
+.game-box .keyboard {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    justify-content: center;
+}
+:where(.game-modal, .keyboard) button {
+    color: #fff;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+    background: #5E63BA;
+}
+.keyboard button {
+    padding: 7px;
+    width: calc(100% / 9 - 5px);
+}
+.keyboard button[disabled] {
+    pointer-events: none;
+    opacity: 0.6;
+}
+:where(.game-modal, .keyboard) button:hover {
+    background: #8286c9;
+}
+.game-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 0 10px;
+    transition: opacity 0.4s ease;
+}
+.game-modal.show {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.4s 0.4s ease;
+}
+.game-modal .content {
+    padding: 30px;
+    max-width: 420px;
+    width: 100%;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.game-modal img {
+    max-width: 130px;
+    margin-bottom: 20px;
+}
+.game-modal img[src="images/victory.gif"] {
+    margin-left: -10px;
+}
+.game-modal h4 {
+    font-size: 1.53rem;
+}
+.game-modal p {
+    font-size: 1.15rem;
+    margin: 15px 0 30px;
+    font-weight: 500;
+}
+.game-modal p b {
+    color: #5E63BA;
+    font-weight: 600;
+}
+.game-modal button {
+    padding: 12px 23px;
+}
+
+@media (max-width: 782px) {
+    .container {
+        flex-direction: column;
+        padding: 30px 15px;
+        align-items: center;
+
+    }
+    .hangman-box img {
+        max-width: 200px;
+         margin-left: 100px;
+         margin-top: 200px;
+    }
+    .hangman-box h1 {
+        display: none;
+    }
+    .game-box h4 {
+        font-size: 1rem;
+    }
+    .word-display .letter {
+        margin-bottom: 35px;
+        font-size: 1.7rem;
+    }
+    .word-display .letter.guessed {
+        margin: -35px 0 25px;
+    }
+    .game-modal img {
+        max-width: 120px;
+    }
+    .game-modal h4 {
+        font-size: 1.45rem;
+    }
+    .game-modal p {
+        font-size: 1.1rem;
+    }
+    .game-modal button {
+        padding: 10px 18px;
+    }
+}
+.game-header {
+    display: flex;
+    justify-content: space-between; /* Distribute the space between the elements */
+    align-items: center;
+    width: 100%; /* Full width to allow placement */
+    position: relative;
+    font-weight: bold;
+    margin-bottom: 11px;
+    margin-top: 10px;
+}
+
+#questionNumber {
+    position: fixed;  /* Fix it on the screen */
+    top: 20px;        /* Position from top of the page */
+    left: 12%;        /* Position it in the center */
+    transform: translateX(-50%); /* Center it horizontally */
+    background-color: rgba(0, 0, 0, 0.5);  /* Semi-transparent background */
+    padding: 10px 20px;  /* Add padding around the score */
+    border-radius: 10px; /* Rounded corners */
+    font-size: 18px;     /* Adjust font size */
+    color: #fff;         /* White text color */
+    font-family: 'Arial', sans-serif;  /* Font style */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);  /* Soft shadow for a pop-out effect */
+    z-index: 1000;  /* Make sure it's on top of other elements */
+}
+#questionNumber b, 
+.timer-text b, 
+.level-display b {
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0;
+}
+.timer-text {
+    position: fixed;  /* Fix it on the screen */
+    top: 20px;        /* Position from top of the page */
+    left: 79%;        /* Position it in the center */
+    transform: translateX(10%); /* Center it horizontally */
+    padding: 10px 60px;  /* Add padding around the score */
+    font-size: 18px;     /* Adjust font size */
+    color: #000000;         /* White text color */
+   
+   
+    z-index: 1000;  /* Make sure it's on top of other elements */
+}
+#timeLeft {
+    font-weight: bold;
+    color: red;
+    font-size: 24px;
+
+}
+
+#timeLeft h4{
+    margin: 0;
+}
+
+
+.level-display {
+    font-size: 1.1rem;
+    padding-top: 10px;
+     padding-left: 80px; /* Add some padding from the left */
+     padding-bottom: 50px;
+    position: absolute;
+    display: flex;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 10px; /* Add space between the Financial Level and the image */
+    text-align: center; /* Center align the text */
+    align-items: center;
+}
+.start-container {
+   background-color: rgba(255, 255, 255, 0.85);
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  margin: 20px; /* center vertically with spacing */
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease-in-out;
+}
+.start-container button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  margin-left: 70px;
+  font-size: 1.1rem;
+  background-color: #ffce00;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.difficulty {
+    margin-bottom: 10px; /* Space between difficulty and start button */
+    text-align: center; /* Center the label and select box */
+    font-weight: bold;
+    font-size: 1.5rem;
+
+}
+#exitButton {
+
+    padding: 10px 20px; /* Padding for the button */
+    font-size: 1.2rem; /* Font size for the button */
+    color: #fff; /* Text color */
+    background-color: #5E63BA; /* Background color */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    width: 100%; /* Full width for responsiveness */
+    max-width: 200px; /* Maximum width for larger screens */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effect */
+}
+
+#startButton {
+
+    padding: 10px 20px; /* Padding for the button */
+    font-size: 1.2rem; /* Font size for the button */
+    color: #fff; /* Text color */
+    background-color: #5E63BA; /* Background color */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    width: 100%; /* Full width for responsiveness */
+    max-width: 200px; /* Maximum width for larger screens */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effect */
+}
+#viewLeaderboardBtn {
+
+    padding: 10px 20px; /* Padding for the button */
+    font-size: 1.2rem; /* Font size for the button */
+    color: #fff; /* Text color */
+    background-color: #5E63BA; /* Background color */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    width: 100%; /* Full width for responsiveness */
+    max-width: 200px; /* Maximum width for larger screens */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effect */
+}
+#settingsButton {
+
+    padding: 10px 20px; /* Padding for the button */
+    font-size: 1.2rem; /* Font size for the button */
+    color: #fff; /* Text color */
+    background-color: #5E63BA; /* Background color */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    width: 100%; /* Full width for responsiveness */
+    max-width: 200px; /* Maximum width for larger screens */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effect */
+}
+.keyword-clue {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #ffcc00;
+    background-color: #333;
+    padding: 10px;
+    border-radius: 8px;
+    display: block;
+}
+#keywordText {
+    background-color: rgba(0, 0, 0, 0.5);  /* Semi-transparent background */
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #fff;
+    
+    right: 270px;
+    bottom: 65px;
+    padding: 10px;
+    border-radius: 8px;
+    display: block;
+}
+
+#keywordHintButton {
+    position: absolute;
+    bottom: 20px;
+    right: 450px;
+    background-color: #5E63BA; /* Bright yellow to stand out */
+    color: #fff; /* Dark text for contrast */
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transform: translateX(-72%); /* Center it horizontally */
+    transition: 0.3s ease-in-out;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#keywordHintButton:hover {
+     background-color: #ffaa00; /* Slightly darker yellow */
+    transform: scale(1.05); /* Slightly enlarge on hover */
+}
+#keywordHintButton:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+}
+
+#keywordHintButton:disabled {
+    background-color: #ccc; /* Greyed out when disabled */
+    color: #777;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+#startButton:hover {
+   background-color: #ffaa00; /* Slightly darker yellow */
+   transform: scale(1.1) rotate(2deg); /* Slightly enlarge on hover */
+}
+#startButton:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+    transition: transform 0.1s ease; /* Quick transition for active state */
+}
+#backToMenuButton:hover {
+   background-color: #ffaa00; /* Slightly darker yellow */
+   transform: scale(1.1) rotate(2deg); /* Slightly enlarge on hover */
+}
+#backToMenuButton:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+    transition: transform 0.1s ease; /* Quick transition for active state */
+}
+#viewLeaderboardBtn:hover {
+   background-color: #ffaa00; /* Slightly darker yellow */
+   transform: scale(1.1) rotate(2deg); /* Slightly enlarge on hover */
+}
+#viewLeaderboardBtn:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+    transition: transform 0.1s ease; /* Quick transition for active state */
+}
+#exitButton:hover {
+   background-color: #ffaa00; /* Slightly darker yellow */
+   transform: scale(1.1) rotate(2deg); /* Slightly enlarge on hover */
+}
+#exitButton:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+    transition: transform 0.1s ease; /* Quick transition for active state */
+}
+#settingsButton:hover {
+   background-color: #ffaa00; /* Slightly darker yellow */
+   transform: scale(1.1) rotate(2deg); /* Slightly enlarge on hover */
+}
+#settingsButton:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+    transition: transform 0.1s ease; /* Quick transition for active state */
+}
+/* Media query for smaller screens */
+@media (max-width: 600px) {
+    #startButton {
+        font-size: 1rem; /* Adjust font size for smaller screens */
+        padding: 8px 16px; /* Adjust padding for smaller screens */
+    }
+
+    #difficultySelect {
+        font-size: 0.9rem; /* Adjust font size for smaller screens */
+    }
+}
+#hintButton {
+     position: absolute;
+    bottom: 20px;
+    right: 238px;
+    background-color: #5E63BA; /* Bright yellow to stand out */
+    color: #fff; /* Dark text for contrast */
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#hintButton:hover {
+    background-color: #ffaa00; /* Slightly darker yellow */
+    transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+#hintButton:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+}
+
+#hintButton:disabled {
+    background-color: #ccc; /* Greyed out when disabled */
+    color: #777;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Bomb Animation for hint button */
+.bomb {
+    width: 50px;
+    height: 50px;
+
+    background: url('images/bomb.png') no-repeat center/contain;
+    position: absolute;
+    z-index: 1000;
+    animation: bombDrop 1s ease-in-out;
+}
+
+@keyframes bombDrop {
+    0% { transform: translateY(-200px) scale(0.5); opacity: 0; }
+    50% { transform: translateY(20px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(0) scale(1); }
+}
+
+button.explode {
+    animation: explode 0.5s forwards; /* 0.5s duration for explosion */
+}
+/* Letter Shake before Explosion */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+.explode {
+    animation: shake 0.3s ease-in-out, explode 0.5s ease-out 0.3s;
+}
+
+/* Explosion Effect */
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.7; filter: blur(3px); }
+    100% { transform: scale(2); opacity: 0; filter: blur(8px); }
+}
+
+/* Keyboard Click */
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes fire {
+    0% { text-shadow: 0 0 5px orange; }
+    50% { text-shadow: 0 0 15px red, 0 0 30px yellow; }
+    100% { text-shadow: 0 0 10px orange; }
+}
+
+.fire {
+    animation: fire 0.7s ease-in-out infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-50px); opacity: 0; }
+}
+
+.float-away {
+    animation: floatUp 1s ease-out forwards;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+#startButton {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#backToMenuButton {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#backToMenu {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#viewLeaderboardBtn {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#settingsButton {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#exitButton {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#howToPlayBtn {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#keywordHintButton {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+#hintButton {
+    animation: pulse 1s ease-in-out infinite; /* Add pulse animation */
+}
+.keyboard button.chosen {
+    background-color: #ccc; /* Grey out the letter */
+    color: #666; /* Darken text */
+    cursor: not-allowed; /* Change cursor */
+    opacity: 0.5;
+    pointer-events: none; /* Prevent clicking */
+}
+
+/* Make sure they don't change on hover */
+.keyboard button.chosen:hover {
+    background-color: #bbb;
+}
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #000428; /* Dark blue gradient */
+    background: -webkit-linear-gradient(to right, #004e92, #000428);
+    background: linear-gradient(to right, #004e92, #000428);
+    z-index: -1;
+}
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+#gameTitle {
+    
+    margin-left: 50px;
+    font-size: 2.1rem;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    text-align: center;
+    align-items: center;
+    text-transform: initial;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #007cf0, #00dfd8);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s infinite linear;
+}
+#howToPlayBtn {
+
+    padding: 10px 20px; /* Padding for the button */
+    font-size: 1.2rem; /* Font size for the button */
+    color: #fff; /* Text color */
+    background-color: #5E63BA; /* Background color */
+    border: none; /* Remove default border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Pointer cursor on hover */
+    width: 100%; /* Full width for responsiveness */
+    max-width: 200px; /* Maximum width for larger screens */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover effect */
+}
+
+#howToPlayBtn:hover {
+   background-color: #ffaa00; /* Slightly darker yellow */
+   transform: scale(1.1) rotate(2deg); /* Slightly enlarge on hover */
+}
+#howToPlayBtn:active {
+    transform: scale(0.95); /* Shrinks when clicked */
+    transition: transform 0.1s ease; /* Quick transition for active state */
+}
+#backToMenuButton {
+    padding: 10px 20px; 
+    font-size: 1.2rem; 
+    color: #fff; 
+    background-color: #5E63BA; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    width: 100%; 
+    max-width: 200px; 
+    transition: background-color 0.3s ease, transform 0.3s ease; 
+}
+
+#backToMenuButton:hover {
+    background-color: #ffaa00;
+    transform: scale(1.1) rotate(2deg); 
+}
+
+#backToMenuButton:active {
+    transform: scale(0.95); 
+    transition: transform 0.1s ease; 
+}
+#backToMenu {
+       position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px; 
+    font-size: 1.2rem; 
+    color: #fff; 
+    background-color: #5E63BA; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    width: 100%; 
+    max-width: 200px; 
+    transition: background-color 0.3s ease, transform 0.3s ease; 
+}
+
+#backToMenu:hover {
+    background-color: #ffaa00;
+    transform: scale(1.1) rotate(2deg); 
+}
+
+#backToMenu:active {
+    transform: scale(0.95); 
+    transition: transform 0.1s ease; 
+}
+.word-line {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+/* Styling for How to Play / Mechanics Section */
+#howToPlayScreen {
+  background-color: #fff8f0;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 2rem auto;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  line-height: 1.6;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+#howToPlayScreen h2 {
+  text-align: center;
+  color: #b25d00;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+#howToPlayScreen p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+#howToPlayScreen ul {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+}
+
+#howToPlayScreen ul li {
+  list-style: disc;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Highlight important text */
+#howToPlayScreen strong {
+  color: #e68a00;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Settings Modal */
+.settings-container {
+    background-color: #333;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+    display: none; /* Initially hidden */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.settings-container h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #f5f5f5;
+}
+
+.settings-option {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.settings-option label {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 5px;
+    color: #f5f5f5;
+}
+
+.settings-option input,
+.settings-option select {
+    font-size: 1.2rem;
+    padding: 10px;
+    background-color: #444;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    width: 100%;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.settings-option input[type="checkbox"] {
+    width: auto;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+
+
+/* Close button style */
+#closeSettingsButton {
+    background-color: #f44336;
+}
+
+#closeSettingsButton:hover {
+    background-color: #e53935;
+}
+
+/* Overlay Background */
+#settingsModalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    display: none;
+    transition: opacity 0.3s ease-in-out;
+}
+/* Settings Modal */
+.settings-container {
+    background-color: #333;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+    display: none; /* Initially hidden */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.settings-container h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #f5f5f5;
+}
+
+.settings-option {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.settings-option label {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 5px;
+    color: #f5f5f5;
+}
+
+.settings-option input,
+.settings-option select {
+    font-size: 1.2rem;
+    padding: 10px;
+    background-color: #444;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    width: 100%;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.settings-option input[type="checkbox"] {
+    width: auto;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+
+
+
+/* Close button style */
+#closeSettingsButton {
+    background-color: #f44336;  /* Red background */
+    color: white;  /* White text color */
+    border: none;  /* No border */
+    padding: 10px 20px;  /* Some padding for the button */
+    font-size: 16px;  /* Font size for better readability */
+    border-radius: 8px;  /* Rounded corners */
+    cursor: pointer;  /* Pointer cursor when hovering */
+    transition: all 0.3s ease;  /* Smooth transition for hover effects */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  /* Subtle shadow for 3D effect */
+}
+
+/* Close button hover effect */
+#closeSettingsButton:hover {
+    background-color: #e53935;  /* Darker red when hovered */
+    transform: scale(1.05);  /* Slightly enlarge the button */
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);  /* Stronger shadow on hover */
+}
+
+
+/* Overlay Background */
+#settingsModalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    display: none;
+    transition: opacity 0.3s ease-in-out;
+}
+/* Dark Mode */
+body.dark-mode {
+    background-color: #282c34;
+    color: #fff;
+}
+
+.dark-mode .container {
+   background: rgba(30, 30, 30, 0.9);  /* Dark background */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);  /* Darker shadow */
+}
+
+.dark-mode .settings-container {
+    background-color: #333;
+}
+
+.dark-mode button {
+    background-color: #4CAF50;
+
+}
+.dark-mode button:hover {
+    background-color: #bbb;
+}
+.dark-mode #closeSettingsButton {
+    background-color: #f44336;
+}
+.dark-mode .container h1,
+.dark-mode .container p,
+.dark-mode .container span,
+.dark-mode .container .hint-text,
+.dark-mode .container .score-container h4,
+.dark-mode .container .timer-text h4
+ {
+    color: #fff;  /* White text for dark mode */
+}
+.dark-mode .word-display ul{
+    color: #fff;  /* Light color for the word blanks */
+    border: 1px solid #fff;  /* Light border for visibility */
+}
+.dark-mode .difficulty {
+    color: #000;
+}
+
+.dark-mode .start-container {
+   background-color: rgba(192, 192, 192, 0.5);  /* Silver with 50% transparency */
+    color: white;  /* White text for dark mode readability */
+    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+}
+.dark-mode .word-display .letter {
+    width: 28px;
+    font-size: 2rem;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #fff;
+}
+.dark-mode .word-display .letter.guessed {
+    margin: -40px 0 35px;
+    border-color: transparent;
+}
+.dark-mode .game-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 0 10px;
+    transition: opacity 0.4s ease;
+}
+.dark-mode .game-modal.show {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.4s 0.4s ease;
+}
+.dark-mode .game-modal .content {
+    padding: 30px;
+    max-width: 420px;
+    width: 100%;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.dark-mode .game-modal img {
+    max-width: 130px;
+    margin-bottom: 20px;
+}
+.dark-mode .game-modal img[src="images/victory.gif"] {
+    margin-left: -10px;
+}
+.dark-mode .game-modal h4 {
+    color: #000;
+    font-size: 1.53rem;
+}
+.dark-mode .game-modal p {
+    color: #000;
+    font-size: 1.15rem;
+    margin: 15px 0 30px;
+    font-weight: 500;
+}
+.dark-mode .game-modal p b {
+    color: #5E63BA;
+    font-weight: 600;
+}
+.dark-mode .game-modal button {
+    padding: 12px 23px;
+}
+.dark-mode #questionNumber {
+    position: fixed;  /* Fix it on the screen */
+    top: 20px;        /* Position from top of the page */
+    left: 12%;        /* Position it in the center */
+    transform: translateX(-50%); /* Center it horizontally */
+    background-color: rgba(0, 0, 0, 0.5);  /* Semi-transparent background */
+    padding: 10px 20px;  /* Add padding around the score */
+    border-radius: 10px; /* Rounded corners */
+    font-size: 18px;     /* Adjust font size */
+    color: #fff;         /* White text color */
+    font-family: 'Arial', sans-serif;  /* Font style */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);  /* Soft shadow for a pop-out effect */
+    z-index: 1000;  /* Make sure it's on top of other elements */
+}
+.dark-mode #howToPlayScreen {
+  background: rgba(30, 30, 30, 0.9);  /* Dark background */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);  /* Darker shadow */
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 2rem auto;
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  line-height: 1.6;
+  animation: fadeIn 0.6s ease-in-out;
+}
+.dark-mode #howToPlayScreen h2 {
+  text-align: center;
+  color: #b25d00;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.dark-mode #howToPlayScreen p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.dark-mode #howToPlayScreen ul {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+  color: #fff;
+}
+
+.dark-mode #howToPlayScreen ul li {
+  list-style: disc;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #fff;
+}
+.dark-mode .modal-content {
+  padding: 30px;
+  background-color: rgba(192, 192, 192, 0.5);  /* Silver with 50% transparency */
+    color: white;  /* White text for dark mode readability */
+    box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  margin: 20px; /* center vertically with spacing */
+  text-align: center;
+  margin-bottom: 80px;
+}
+.dark-mode #leaderboardTable th {
+  
+  background-color: rgba(192, 192, 192, 0.5);  /* Silver with 50% transparency */
+    color: white;  /* White text for dark mode readability */
+    
+}
+
+.modal-content {
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  margin: 20px; /* center vertically with spacing */
+  text-align: center;
+  margin-bottom: 80px;
+
+}
+
+#leaderboardTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#leaderboardTable th, #leaderboardTable td {
+  padding: 10px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+#leaderboardTable th {
+  background-color: #f4f4f4;
+}
+
+#closeLeaderboardBtn {
+  padding: 10px 20px;
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+#closeLeaderboardBtn:hover {
+  background-color: #45a049;
+}
+#clearLeaderboardBtn {
+  padding: 10px 20px;
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+#clearLeaderboardBtn:hover {
+  background-color: #45a049;
+}
+/* Responsive Design */
+@media screen and (max-width: 600px) {
+  .modal-content {
+    width: 90%;
+  }
+
+  #leaderboardTable {
+    font-size: 14px;
+  }
+}
+#playerNameInput {
+  padding: 12px 16px;
+  font-size: 16px;
+  border: 2px solid #ffc107;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 300px;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  background-color: #fff;
+  color: #333;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  margin: 10px 0;
+}
+
+#playerNameInput:focus {
+  border-color: #ff9800;
+  box-shadow: 0 0 10px rgba(255, 152, 0, 0.4);
+}
+
+#toggleMusicBtn {
+  position: absolute;
+  background: transparent;
+  top: 20px;    /* Position from the top of the container */
+  left: 20px;   /* Position from the left of the container */
+  border: none;
+  font-size: 50px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 100; /* Ensure it appears on top */
+}
+
+#toggleMusicBtn:hover {
+  background-color: #22c55e;
+}
